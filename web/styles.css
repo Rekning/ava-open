@@ -8,7 +8,7 @@
   --panel:light-dark(#e8e1d0,#272320);
   --ink:light-dark(#3b302a,#ece5d6);
   --head:light-dark(#684437,#ece5d6);
-  --muted:light-dark(#6f6358,#b3a898);
+  --muted:light-dark(#62584e,#b3a898);
   --line:light-dark(#d9cfbd,#3a342e);
   --accent:light-dark(#995b45,#d48d70);
   --night:#1c1b15;
@@ -70,10 +70,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scroll-cue::after{content:"↓"}
 .hero-card.left{text-align:left}
 .hero-card.left h1{font-size:clamp(36px,4vw,52px);line-height:1.05}
-.kicker{margin:0 0 8px;font-size:15px;color:#995b45;font-weight:700}
+.kicker{margin:0 0 8px;font-size:15px;color:#8c513d;font-weight:700}
 .kicker a{text-decoration:none}
 .kicker a:hover{text-decoration:underline}
-.hero-line{margin:12px 0 0;color:#6f6358}
+.hero-line{margin:12px 0 0;color:#62584e}
 .home-hero{height:82svh;min-height:520px}
 .home-hero.none{background:#684437 url(brand/tower-tile-5.svg) 0 0/31.18px 66.13px}
 .hero-hold{position:absolute;inset:64px 0 45%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#e8e1d0;font-size:16px;text-align:center}
@@ -114,10 +114,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .side{position:absolute;right:max(3vw,16px);top:88px;width:clamp(240px,26vw,360px);display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .plan{width:100%;background:#f5f0e6;color:#3b302a;padding:10px 12px;box-shadow:0 14px 44px rgb(0 0 0/.35)}
 .plan-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#684437;margin-bottom:6px}
-.plan-head button{background:none;border:0;padding:4px 0 4px 10px;min-height:32px;font-size:13px;font-weight:400;color:#6f6358;text-decoration:underline;text-underline-offset:3px}
+.plan-head button{background:none;border:0;padding:4px 0 4px 10px;min-height:32px;font-size:13px;font-weight:400;color:#62584e;text-decoration:underline;text-underline-offset:3px}
 .plan svg{width:100%;height:auto;display:block}
 .plan.closed svg,.plan.closed .plan-note{display:none}
-.plan-note{margin:6px 0 0;font-size:13px;color:#6f6358}
+.plan-note{margin:6px 0 0;font-size:13px;color:#62584e}
 .plan .wp{cursor:pointer}
 .hold-tag{margin:0;padding:6px 14px;border:1px solid rgb(245 240 230/.6);border-radius:999px;font-size:13px;color:#f5f0e6;opacity:0;transition:opacity .5s}
 .holding:not(.film) .hold-tag{opacity:1}
@@ -172,7 +172,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .home-pic{display:block;text-decoration:none;aspect-ratio:3/2;overflow:hidden;background:#e8e1d0}
 .home-pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .home-card:hover .home-pic > img{transform:scale(1.03)}
-.pic-hold{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#6f6358;font-size:14px;background:#ddd4c1}
+.pic-hold{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#62584e;font-size:14px;background:#ddd4c1}
 .pic-hold img{width:44px;height:auto}
 .home-info{padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;flex:1}
 .home-info h3{font-size:clamp(26px,2.4vw,32px);font-weight:700}
@@ -183,7 +183,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .home-info dt,.spec dt{color:var(--muted)}
 .home-info dd,.spec dd{margin:0;font-weight:700;color:var(--head);text-align:right}
 .total dd{color:var(--accent)!important;font-size:20px}
-.more{margin-top:auto;display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700;color:var(--accent);text-decoration:none}
+.more{margin-top:auto;display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700;color:light-dark(#8c513d,#d48d70);text-decoration:none}
 .more::after{content:"→"}
 .more:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.home-cards,.home-cards.two{grid-template-columns:minmax(0,1fr)}}
@@ -226,7 +226,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .enq-form{background:#f5f0e6;color:#3b302a;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .enq-form label{display:block;font-size:15px;font-weight:700;color:#684437;margin-bottom:6px}
-.opt{font-weight:400;color:#6f6358}
+.opt{font-weight:400;color:#62584e}
 .enq-form input,.enq-form select,.enq-form textarea{width:100%;font:inherit;font-size:16px;min-height:48px;padding:11px 14px;border:1.5px solid #a99a85;border-radius:6px;background:#fff;color:#3b302a}
 .enq-form textarea{resize:vertical}
 .enq-form .btn{justify-self:start}

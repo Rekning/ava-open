@@ -10,7 +10,8 @@
   without one shows TOUR.holding, dimmed, with a "to follow" tag.
 
   To put the film in (45 to 60 s at 30 fps):
-  1. Export with short keyframe spacing, or scrubbing stutters:
+  1. Export with short keyframe spacing, or scrubbing stutters. Keep the file under 25 MB,
+     which is the largest single file Cloudflare's free hosting accepts (raise -crf to shrink it):
        ffmpeg -i tour.mov -an -vf scale=1600:-2 -c:v libx264 -crf 26 -g 10 -movflags +faststart tour.mp4
   2. Set TOUR.video to its path, e.g. 'media/tour.mp4'. The stills then only show while it loads.
   3. Set each chapter's `from` to its start time in seconds divided by the film's length.

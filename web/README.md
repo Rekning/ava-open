@@ -14,7 +14,7 @@ Run it locally from this folder with `python3 -m http.server`, then open http://
 - `tour.js`: the scroll tour. Everything to change is in the `TOUR` object at the top.
 - `styles.css`: brand styling (Nunito, deep red-brown #684437 on warm ivory, from the R02 information pack).
 - `brand/`: stacked logo (unaltered), tower icon cropped from it, 5% tower repeat tile.
-- `fonts/`: Nunito variable font and its SIL Open Font License.
+- `fonts/`: Nunito variable font as WOFF2, cut down to the Latin characters the site uses, and its SIL Open Font License. The site loads no files from other websites.
 - `img/`: renders as WebP at 1200 and 2400 pixels wide, plus `share.jpg`, the picture shown when a link to the site is shared.
 - `_headers`: Cloudflare Pages settings. It keeps search engines off the free `pages.dev` address; a custom domain is not affected.
 

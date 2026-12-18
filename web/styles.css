@@ -1,5 +1,6 @@
 /* Chancel Mews brand: Nunito, deep red-brown on warm ivory (R26 / L06 identity pack). */
-@font-face{font-family:"Nunito Brand";src:url(fonts/Nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Nunito Brand";src:url(fonts/Nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@view-transition{navigation:auto}
 
 :root{
   color-scheme:light dark;
@@ -19,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font);overflow-x:clip}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:var(--font);color:var(--head);line-height:1.08;margin:0}
 h2{font-size:clamp(32px,3.8vw,50px);font-weight:700;letter-spacing:-.01em}
 a{color:inherit}
@@ -123,10 +124,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .holding:not(.film) .hold-tag{opacity:1}
 
 .strip{position:absolute;left:max(5vw,16px);right:max(3vw,16px);bottom:18px;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:#d6cfc2;font-variant-numeric:tabular-nums}
+.skip-tour{color:#f5f0e6;text-underline-offset:3px;padding:10px 0;margin:-10px 0}
+.skip-tour:hover{color:#fff}
 
-.chapters{position:relative;z-index:1;margin-top:-60vh;padding-bottom:60vh}
+.chapters{position:relative;z-index:1;margin-top:-60vh;padding-bottom:60vh;pointer-events:none}
 .ch{position:relative}
-.ch-body{position:sticky;top:30vh;margin-left:max(5vw,16px);width:min(560px,calc(100% - 2*max(5vw,16px)));text-shadow:0 1px 18px rgb(0 0 0/.4)}
+.ch-body{pointer-events:auto;position:sticky;top:30vh;margin-left:max(5vw,16px);width:min(560px,calc(100% - 2*max(5vw,16px)));text-shadow:0 1px 18px rgb(0 0 0/.4)}
 .ch-place{margin:0 0 10px;font-size:15px;font-weight:700;color:#f2c2aa}
 .ch h2{color:#f6f1e7;font-size:clamp(40px,5.4vw,74px);font-weight:300;letter-spacing:-.02em}
 .ch-text{font-size:clamp(17px,1.4vw,20px);color:#ece6db;margin:16px 0 24px;max-width:46ch}

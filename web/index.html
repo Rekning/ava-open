@@ -13,9 +13,9 @@
 <link rel="icon" href="brand/tower-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/touch-icon.png">
 <meta name="theme-color" content="#e8e1d0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap">
+<link rel="preload" href="fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/street-1200.webp" media="(max-width: 900px)">
+<link rel="preload" as="image" href="img/street-2400.webp" media="(min-width: 900.02px)">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="index">
@@ -27,7 +27,7 @@
   <section class="hero" id="top">
     <picture>
       <source media="(max-width: 900px)" srcset="img/street-1200.webp">
-      <img src="img/street-2400.webp" alt="Chancel Mews from the road: brick, render and cedar homes around a shared block-paved drive" fetchpriority="high">
+      <img src="img/street-2400.webp" width="2400" height="1340" alt="Chancel Mews from the road: brick, render and cedar homes around a shared block-paved drive" fetchpriority="high">
     </picture>
     <div class="hero-card">
       <img class="logo" src="brand/logo-stacked.svg" alt="Chancel Mews" width="347" height="173">
@@ -47,7 +47,7 @@
       </dl>
     </div>
     <figure class="intro-img">
-      <img src="img/rear-garden-1200.webp" alt="Rear garden: a full-height glazed gable, cedar cladding and a stone terrace opening onto the lawn" loading="lazy">
+      <img src="img/rear-garden-1200.webp" width="1200" height="670" alt="Rear garden: a full-height glazed gable, cedar cladding and a stone terrace opening onto the lawn" loading="lazy">
     </figure>
   </section>
 
@@ -81,7 +81,8 @@
       </div>
 
       <div class="strip">
-        <span>Chancel Mews · Eccles, Norfolk</span>
+        <span class="strip-name">Chancel Mews · Eccles, Norfolk</span>
+        <a class="skip-tour" href="#homes">Skip the tour</a>
         <span id="hudStep"></span>
       </div>
     </div>

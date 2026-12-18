@@ -52,6 +52,9 @@ const SITE = {
   const home = SITE.homes.find(h => h.slug === document.body.dataset.home);
   const onIndex = document.body.dataset.page === 'index';
   const idx = onIndex ? '' : 'index.html';
+  // Pixel sizes of the 1200 and 2400 wide files, so the browser can reserve space before they load.
+  const DIM = { 'img/front-day': [670, 1340, 2400], 'img/rear-garden': [670, 1340, 2400], 'img/street': [670, 1340, 2400], 'img/front-dusk': [800, 1568, 2352] };
+  const wh = (src, big) => { const d = DIM[src]; return !d ? '' : big ? ` width="${d[2]}" height="${d[1]}"` : ` width="1200" height="${d[0]}"`; };
 
   /* Navigation */
   $('nav').innerHTML = `
@@ -121,7 +124,7 @@ const SITE = {
   // Draws a set of gallery slots into a grid and opens the lightbox on click.
   const drawGrid = (grid, slots, kind) => {
     grid.innerHTML = slots.map((g, i) => g.src
-      ? `<figure><button type="button" data-i="${i}" aria-label="Open image: ${g.alt}"><img src="${g.src}-1200.webp" alt="${g.alt}" loading="lazy"></button></figure>`
+      ? `<figure><button type="button" data-i="${i}" aria-label="Open image: ${g.alt}"><img src="${g.src}-1200.webp"${wh(g.src)} alt="${g.alt}" loading="lazy"></button></figure>`
       : `<figure><div class="todo">${kind} image to follow</div></figure>`).join('');
     grid.onclick = e => {
       const b = e.target.closest('button');
@@ -137,7 +140,7 @@ const SITE = {
   const card = h => `
     <article class="home-card">
       <a class="home-pic" href="${h.slug}.html" tabindex="-1" aria-hidden="true">${h.img
-        ? `<img src="${h.img}-1200.webp" alt="" loading="lazy">`
+        ? `<img src="${h.img}-1200.webp"${wh(h.img)} alt="" loading="lazy">`
         : `<span class="pic-hold"><img src="brand/tower-icon.svg" alt="" width="44" height="48"><span>Visual to follow</span></span>`}</a>
       <div class="home-info">
         <h3><a href="${h.slug}.html">${h.name}</a></h3>
@@ -174,7 +177,7 @@ const SITE = {
     $('homeMain').innerHTML = `
       <section class="hero home-hero${home.img ? '' : ' none'}">
         ${home.img
-          ? `<picture><source media="(max-width: 900px)" srcset="${home.img}-1200.webp"><img src="${home.img}-2400.webp" alt="${home.alt}" fetchpriority="high"></picture>`
+          ? `<picture><source media="(max-width: 900px)" srcset="${home.img}-1200.webp"><img src="${home.img}-2400.webp"${wh(home.img, true)} alt="${home.alt}" fetchpriority="high"></picture>`
           : `<p class="hero-hold"><img src="brand/tower-icon.svg" alt="" width="72" height="78">Visual of ${home.name} to follow</p>`}
         <div class="hero-card left">
           <p class="kicker"><a href="index.html">Chancel Mews</a></p>

@@ -26,6 +26,8 @@ Run it locally from this folder with `python3 -m http.server`, then open http://
 - **Images.** Two exterior and six interior gallery slots, the Saxon House visual and each home's floor plans are empty. Fill them in `SITE.gallery` and `SITE.homes`.
 
 ## Hosting on Cloudflare Pages (free plan)
+The site is deployed to the Pages project `chancel-mews`, at https://chancel-mews.pages.dev. To update it by hand:
+
 1. Zip the contents of this folder, leaving out `README.md`.
 2. In the Cloudflare dashboard choose Create application, Get started, Drag and drop your files. Name the project, drop the zip in and deploy.
 3. To update the site later, open the project, choose Create a new deployment and drop in a new zip.

@@ -1,0 +1,63 @@
+{
+ "note": "Illustrative. Not for construction.",
+ "view_cm": [
+  3400,
+  250,
+  8900,
+  12150
+ ],
+ "plots": {
+  "Chancel House": {
+   "plot": 1,
+   "label_pt": [
+    1591,
+    322
+   ],
+   "foot": "../out/typeA-ground-foot.png",
+   "wall": "../out/typeA-ground-wall.png",
+   "foot_mm_per_px": 23.519
+  },
+  "Saxon House": {
+   "plot": 2,
+   "label_pt": [
+    1482,
+    576
+   ],
+   "foot": "../out/typeBH-ground-foot.png",
+   "wall": "../out/typeBH-ground-wall.png",
+   "foot_mm_per_px": 23.519
+  },
+  "Glebe House": {
+   "plot": 3,
+   "label_pt": [
+    1455,
+    785
+   ],
+   "foot": "../out/typeB-ground-foot.png",
+   "wall": "../out/typeB-ground-wall.png",
+   "foot_mm_per_px": 23.519
+  }
+ },
+ "texts": [
+  {
+   "t": "Wilby Road",
+   "x": 6100,
+   "y": 760,
+   "rot": -6,
+   "size": 120,
+   "weight": 600,
+   "fill": "#6F685E",
+   "halo_w": 0
+  },
+  {
+   "t": "Shared drive",
+   "x": 6650,
+   "y": 2950,
+   "rot": -66,
+   "size": 95,
+   "weight": 600,
+   "fill": "#6F685E",
+   "halo_w": 0
+  }
+ ]
+}

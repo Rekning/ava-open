@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chancel Mews</title>
+<meta name="claude:search" content="The website for Chancel Mews, three contemporary detached homes in Eccles, Norfolk. Visitors scroll a pinned tour from the site entrance, along the shared drive and through one home, with facts appearing on screen and a small plan showing where they are, then open a page for each home, browse the gallery and send an enquiry. Warm ivory and red-brown branding with a round-tower mark, like a property launch or new-homes development site.">
+<meta name="description" content="Chancel Mews: three contemporary four-bedroom homes on the edge of Eccles, Norfolk. Take the tour, compare the homes and register your interest.">
+<meta property="og:title" content="Chancel Mews, Eccles, Norfolk">
+<meta property="og:description" content="Three contemporary four-bedroom homes on the edge of Eccles, Norfolk.">
+<meta property="og:image" content="img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="brand/tower-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/touch-icon.png">
+<meta name="theme-color" content="#e8e1d0">
+<link rel="preload" href="fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/street-1200.webp" media="(max-width: 900px)">
+<link rel="preload" as="image" href="img/street-2400.webp" media="(min-width: 900.02px)">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="index">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav"></header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <picture>
+      <source media="(max-width: 900px)" srcset="img/street-1200.webp">
+      <img src="img/street-2400.webp" width="2400" height="1340" alt="Chancel Mews from the road: brick, render and cedar homes around a shared block-paved drive" fetchpriority="high">
+    </picture>
+    <div class="hero-card">
+      <img class="logo" src="brand/logo-stacked.svg" alt="Chancel Mews" width="347" height="173">
+      <h1>Three contemporary homes on the edge of Eccles</h1>
+      <a class="scroll-cue" href="#tour">Take the tour</a>
+    </div>
+  </section>
+
+  <section class="band intro">
+    <div class="intro-text">
+      <h2>Brick, render and cedar around a shared drive</h2>
+      <p>Chancel Mews is a group of three detached homes in Eccles, Norfolk. Each pairs red brick and slate-toned roofs with white render and vertical cedar, slim dark-framed glazing and solar panels set into the roof.</p>
+      <dl class="facts">
+        <div><dt>Homes</dt><dd>3</dd></div>
+        <div><dt>Bedrooms, each</dt><dd>4</dd></div>
+        <div><dt>Garage, each</dt><dd>Double</dd></div>
+      </dl>
+    </div>
+    <figure class="intro-img">
+      <img src="img/rear-garden-1200.webp" width="1200" height="670" alt="Rear garden: a full-height glazed gable, cedar cladding and a stone terrace opening onto the lawn" loading="lazy">
+    </figure>
+  </section>
+
+  <!-- Scroll tour: the stage stays pinned while #chapters scroll over it. See tour.js. -->
+  <section class="tour" id="tour" aria-label="Tour of Chancel Mews">
+    <div class="stage">
+      <div class="stills" id="stills" aria-hidden="true"></div>
+      <video id="tourVideo" muted playsinline preload="auto" aria-hidden="true" hidden></video>
+      <div class="dim"></div>
+      <div class="scrim"></div>
+      <div class="load" id="tourLoad" hidden>Loading tour…</div>
+
+      <div class="hud" aria-live="polite">
+        <p class="hud-label">You are at</p>
+        <p class="hud-place" id="hudPlace">Site entrance</p>
+        <p class="hud-floor" id="hudFloor">Chancel Mews</p>
+        <div class="hud-bar"><span id="hudBar"></span></div>
+        <p class="hud-next" id="hudNext"></p>
+      </div>
+
+      <div class="side">
+        <aside class="plan" id="plan" aria-label="Plan showing your position">
+          <div class="plan-head">
+            <span id="planFloor">Site plan</span>
+            <button id="planToggle" type="button" aria-expanded="true" aria-controls="planSvg">Hide</button>
+          </div>
+          <svg id="planSvg" viewBox="0 0 400 300" role="group" aria-label="Plan with your position marked. Choose a stop to jump to it."></svg>
+          <p class="plan-note">Indicative layout until the drawings are added</p>
+        </aside>
+        <p class="hold-tag" id="holdTag"></p>
+      </div>
+
+      <div class="strip">
+        <span class="strip-name">Chancel Mews · Eccles, Norfolk</span>
+        <a class="skip-tour" href="#homes">Skip the tour</a>
+        <span id="hudStep"></span>
+      </div>
+    </div>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <section class="band homes" id="homes">
+    <div class="sec-head">
+      <h2>The three homes</h2>
+      <p>Each has four bedrooms and a double garage. Chancel House is the largest; Saxon House and Glebe House share one design, mirrored at Saxon House.</p>
+    </div>
+    <div class="home-cards" id="homeCards"></div>
+    <p class="note">* Floor areas are indicative figures taken from the drawings, to be confirmed.</p>
+  </section>
+
+  <section class="band gallery tint" id="gallery">
+    <div class="sec-head">
+      <h2>Gallery</h2>
+      <div class="tabs" role="tablist" aria-label="Gallery set">
+        <button role="tab" id="tab-ext" aria-selected="true" aria-controls="grid">Exterior</button>
+        <button role="tab" id="tab-int" aria-selected="false" aria-controls="grid">Interior</button>
+      </div>
+    </div>
+    <div class="grid" id="grid" role="tabpanel"></div>
+  </section>
+
+  <section class="band place" id="location">
+    <div class="place-mark"><img src="brand/tower-icon.svg" alt="" width="120" height="130"></div>
+    <div>
+      <h2>Eccles, Norfolk</h2>
+      <p class="lede">Chancel Mews sits on the edge of Eccles. Its mark is drawn from the round tower of St Mary’s church.</p>
+      <dl class="spec">
+        <div><dt>Development location</dt><dd>Off Wilby Road, Eccles, Norfolk NR16 2PE</dd></div>
+        <div><dt>Sales agent</dt><dd>Warners</dd></div>
+        <div><dt>Developer</dt><dd>Bonnyrigg House Limited</dd></div>
+        <div><dt>Architect</dt><dd>AGORA Architects</dd></div>
+      </dl>
+      <p class="note">The location shown is for finding the development. Postal addresses for the individual homes are to be confirmed.</p>
+    </div>
+  </section>
+
+  <section class="band enquire" id="enquire">
+    <div class="enq-text">
+      <h2>Register your interest</h2>
+      <p>Chancel Mews is marketed by Warners. Tell us which home you are interested in and how to reach you.</p>
+      <p id="brochure"></p>
+    </div>
+    <form id="enquireForm" class="enq-form" aria-label="Enquiry"></form>
+  </section>
+
+</main>
+
+<footer class="band" id="foot"></footer>
+
+<script src="site.js"></script>
+<script src="tour.js"></script>
+<!-- Keeps what a visitor has typed if this page is reloaded inside Claude. Harmless elsewhere. -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+ "note": "",
+ "frame_grow_mm": 240,
+ "north_deg": 291.6,
+ "floor": "ground",
+ "mini": true,
+ "label_cm": 34,
+ "small_cm": 24,
+ "foot_cm": 120,
+ "hide": [
+  "Cupboard 1",
+  "Cupboard 2",
+  "Wardrobe 1",
+  "Wardrobe 2",
+  "Wardrobe 3",
+  "Pantry",
+  "Plant Room"
+ ]
+}

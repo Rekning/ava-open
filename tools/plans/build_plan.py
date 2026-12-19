@@ -225,6 +225,14 @@ def main():
     ys, xs = np.nonzero(wall)
     marg = cfg.get('margin_cm', 60)
     vx0, vy0, vx1, vy1 = xs.min() * u - marg, ys.min() * u - marg, xs.max() * u + marg, ys.max() * u + marg + cfg.get('foot_cm', 170)
+    # "turn": true lays the plan on its side (a quarter turn anticlockwise) with the names kept upright
+    turn = bool(cfg.get('turn'))
+    ex0, ey0, ex1, ey1 = (ys.min() * u, -xs.max() * u, ys.max() * u, -xs.min() * u) if turn else (xs.min() * u, ys.min() * u, xs.max() * u, ys.max() * u)
+    if turn: vx0, vy0, vx1, vy1 = ex0 - marg, ey0 - marg, ex1 + marg, ey1 + marg + cfg.get('foot_cm', 170)
+    if cfg.get('aspect'):   # pad the sheet to a set width / height, drawing kept in the middle
+        w_, h_ = vx1 - vx0, vy1 - vy0
+        if w_ / h_ < cfg['aspect']: d = (h_ * cfg['aspect'] - w_) / 2; vx0 -= d; vx1 += d
+        else: d = (w_ / cfg['aspect'] - h_) / 2; vy0 -= d; vy1 += d
     cnts, hier = cv2.findContours((wall * 255).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
     wd = []
     for c in cnts:
@@ -237,6 +245,7 @@ def main():
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="%.0f %.0f %.0f %.0f" font-family="Nunito, \'Helvetica Neue\', Arial, sans-serif">' % (vx0, vy0, vx1 - vx0, vy1 - vy0)]
     if cfg.get('font_css'): svg.append('<style>' + cfg['font_css'] + '</style>')
     svg.append('<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f" fill="%s"/>' % (vx0, vy0, vx1 - vx0, vy1 - vy0, PAPER))
+    if turn: svg.append('<g transform="rotate(-90)">')
     # floor tint: every enclosed room
     fl = floor
     fc, _ = cv2.findContours((fl * 255).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
@@ -268,6 +277,7 @@ def main():
     if not cfg.get('no_frames'):
         svg.append('<path d="%s" fill="none" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>' % (layer_paths(set(FRAMES + ['AA GLAZING']) - set(cfg.get('layers_off', []))), INK, cfg.get('frame_w', 1.2)))
     svg.append('<path d="%s" fill="%s" fill-rule="evenodd"/>' % (''.join(wd), INK))
+    if turn: svg.append('</g>')
     coll = (wall | cv2.dilate(frames, k3) | render(set(DOORS + STAIRS + FIT), box, 250)).astype(np.uint8)
     seen = set(); count = {}
     for r in rooms: count[r['room']] = count.get(r['room'], 0) + 1
@@ -288,9 +298,11 @@ def main():
             gx, gy = int(cenR[r['room']][0]) - x_, int(cenR[r['room']][1]) - y_
             if 0 <= gy < h_ and 0 <= gx < w_ and dt[gy, gx] >= 0.6 * dt.max(): ix, iy = gx, gy
             cx, cy = x_ + ix, y_ + iy
-            if w_ < wpx * 1.05 and h_ > w_ * 1.3: r['rot'] = -90
+            if turn:
+                if h_ < wpx * 1.05 and w_ > h_ * 1.3: r['rot'] = -90
+            elif w_ < wpx * 1.05 and h_ > w_ * 1.3: r['rot'] = -90
         def clash(ax, ay):
-            hw, hh = (hpx / 2, wpx / 2) if r.get('rot') else (wpx / 2, hpx / 2)
+            hw, hh = (hpx / 2, wpx / 2) if bool(r.get('rot')) != turn else (wpx / 2, hpx / 2)
             a0, a1, b0, b1 = int(ay - hh), int(ay + hh), int(ax - hw), int(ax + hw)
             if a0 < 0 or b0 < 0 or a1 >= H or b1 >= W: return 10 ** 9
             if labR[int(ay), int(ax)] != r['room']: return 10 ** 9
@@ -311,10 +323,11 @@ def main():
         x, y = r['x'] / 10 + cfg.get('nudge', {}).get(r['name'], [0, 0])[0], r['y'] / 10 + cfg.get('nudge', {}).get(r['name'], [0, 0])[1]
         words = r['label'].split('\n')
         fs = r.get('fs', cfg.get('label_cm', 26))
+        if turn: x, y = y, -x
         for i, wline in enumerate(words):
             svg.append('<text x="%.0f" y="%.0f" font-size="%d" font-weight="600" text-anchor="middle" fill="%s" stroke="%s" stroke-width="5" paint-order="stroke" stroke-linejoin="round"%s>%s</text>' % (x, y + (i - (len(words) - 1) / 2) * fs * 1.15 + fs * 0.35, fs, INK, FLOOR if not r['outside'] else PAPER, (' transform="rotate(-90 %.0f %.0f)"' % (x, y)) if r.get('rot') else '', wline.replace('&', '&amp;')))
     # scale bar, in metres, and the standing note
-    bx, by = xs.min() * u, ys.max() * u + marg * 0.55 + 30
+    bx, by = ex0, ey1 + marg * 0.55 + 30
     for i in range(5):
         svg.append('<rect x="%.1f" y="%.1f" width="100" height="8" fill="%s" stroke="%s" stroke-width="1"/>' % (bx + i * 100, by, INK if i % 2 == 0 else PAPER, INK))
     for i in range(6):
@@ -323,10 +336,11 @@ def main():
         svg.append('<text x="%.1f" y="%.1f" font-size="34" font-weight="700" fill="%s">%s</text>' % (bx, by + 92, INK, cfg['title']))
         if cfg.get('subtitle'): svg.append('<text x="%.1f" y="%.1f" font-size="20" fill="%s">%s</text>' % (bx, by + 122, SOFT, cfg['subtitle']))
     if cfg.get('north_deg') is not None:   # bearing of plan-up; the arrow is turned to point north
-        nx, ny = xs.max() * u - 70, by + 100
-        ang = math.radians(-cfg['north_deg'])
-        svg.append('<g transform="translate(%.1f %.1f)"><circle r="30" fill="none" stroke="%s" stroke-width="1.4"/><path d="M0 -42L11 12L0 4L-11 12Z" fill="%s" transform="rotate(%.1f)"/><text x="%.1f" y="%.1f" font-size="18" font-weight="700" text-anchor="middle" fill="%s">N</text></g>' % (nx, ny, INK, INK, -cfg['north_deg'], 58 * math.sin(ang), -58 * math.cos(ang) + 6, INK))
-    if cfg.get('note'): svg.append('<text x="%.1f" y="%.1f" font-size="18" text-anchor="end" fill="%s">%s</text>' % (xs.max() * u, by + 30, SOFT, cfg['note']))
+        nx, ny = ex1 - 70, by + 100
+        ndeg = cfg['north_deg'] + (90 if turn else 0)
+        ang = math.radians(-ndeg)
+        svg.append('<g transform="translate(%.1f %.1f)"><circle r="30" fill="none" stroke="%s" stroke-width="1.4"/><path d="M0 -42L11 12L0 4L-11 12Z" fill="%s" transform="rotate(%.1f)"/><text x="%.1f" y="%.1f" font-size="18" font-weight="700" text-anchor="middle" fill="%s">N</text></g>' % (nx, ny, INK, INK, -ndeg, 58 * math.sin(ang), -58 * math.cos(ang) + 6, INK))
+    if cfg.get('note'): svg.append('<text x="%.1f" y="%.1f" font-size="18" text-anchor="end" fill="%s">%s</text>' % (ex1, by + 30, SOFT, cfg['note']))
     svg.append('</svg>')
     open(out + '.svg', 'w').write('\n'.join(svg))
 

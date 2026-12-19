@@ -9,4 +9,4 @@ H1="$(ls "$S"/'House Type B(H)'/*Rev\ H-A1-111-*.pdf)"; H2="$(ls "$S"/'House Typ
 plan "$A1" chancel-house-ground cfg-A-ground.json; plan "$A2" chancel-house-first cfg-A-first.json
 plan "$H1" saxon-house-ground cfg-BH-ground.json; plan "$H2" saxon-house-first cfg-BH-first.json
 plan "$B1" glebe-house-ground cfg-B-ground.json; plan "$B2" glebe-house-first cfg-B-first.json
-plan "$B1" tour-glebe-ground cfg-B-ground-mini.json; plan "$B2" tour-glebe-first cfg-B-first-mini.json
+plan "$B1" tour-glebe-ground cfg-B-ground-tour.json; plan "$B2" tour-glebe-first cfg-B-first-tour.json
